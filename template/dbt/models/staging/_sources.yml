@@ -1,0 +1,39 @@
+version: 2
+
+# The raw data arrives as seeds (CSV in seeds/). In a real setup these would be
+# sources loaded by an ingestion tool; staging reads them through ref().
+seeds:
+  - name: brands
+    description: One row per client brand.
+  - name: import_runs
+    description: One row per catalog import attempt of a brand.
+
+models:
+  - name: stg_brands
+    description: Client brands, typed and renamed. No business logic.
+    columns:
+      - name: brand_id
+        data_tests: [unique, not_null]
+      - name: platform
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["shopify", "salesforce_cc", "magento", "custom_feed", "prestashop"]
+
+  - name: stg_import_runs
+    description: Catalog import attempts, typed. One row per run.
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+      - name: brand_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_brands')
+                field: brand_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["success", "failed"]

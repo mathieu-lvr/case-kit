@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_import_runs
+    description: One row per import run, with alert flags (failed, volume drop, measurement drop).
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+
+  - name: dim_brand_import_health
+    description: One row per brand, its current import health and the suggested action.
+    columns:
+      - name: brand_id
+        data_tests: [unique, not_null]
+      - name: alert_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ok", "stale", "failed", "volume_drop", "measurement_drop"]

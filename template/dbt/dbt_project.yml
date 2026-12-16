@@ -1,0 +1,31 @@
+name: case_kit
+version: "1.0.0"
+config-version: 2
+profile: case_kit
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Three strict layers (convention):
+#   staging      -> views,  1:1 cleaning of each source, no business logic
+#   intermediate -> views,  joins and business rules
+#   marts        -> tables, final outputs (fct_ = facts/events, dim_ = entities)
+models:
+  case_kit:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  # Alert thresholds: business decisions, kept in one place and explained in DECISIONS.md
+  volume_drop_threshold: 0.30        # alert if volume < 70 % of the recent median
+  measurement_rate_min: 0.60         # alert if < 60 % of products have measurements
+  stale_after_hours: 36              # alert if no successful import for 36 h
+  baseline_days: 7                   # window of the "normal" reference
