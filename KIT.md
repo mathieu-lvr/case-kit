@@ -52,11 +52,24 @@ Toutes les décisions vont dans la section « Les choix » du rapport, avec une 
 - les étapes suivies et les pistes envisagées ;
 - ce qu'on a fait et trouvé ;
 - les choix ;
+- le suivi de l'impact de chaque action ;
 - ce qu'on n'a pas fait ;
 - les hypothèses ;
 - ce qui reste à faire.
 
 Mise en forme : `CONTEXTE.md` §4. Pour l'afficher en page HTML : `uv run --with markdown python3 template/rapport/build_rapport.py` → `work/RAPPORT.html`.
+
+### 📈 Pour chaque étape : pourquoi, et comment on mesure l'impact
+
+Chaque étape, action ou recommandation que tu proposes vient avec :
+- **Pourquoi on la fait** : le problème qu'elle règle, en une phrase.
+- **Comment on saura si elle a eu un impact :**
+  - l'**indicateur** suivi ;
+  - sa **valeur de départ**, ou comment la relever si on ne l'a pas ;
+  - **où et à quel rythme** on le suit ;
+  - **ce qui montrerait que ça ne marche pas.**
+
+Si l'impact n'est pas mesurable avec les données actuelles, dis-le, et propose **ce qu'il faut instrumenter dès le premier jour** pour pouvoir le mesurer. Tout ça va dans la section « Suivi de l'impact » du rapport.
 
 ### ⏱️ Le temps
 

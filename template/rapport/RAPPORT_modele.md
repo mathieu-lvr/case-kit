@@ -24,9 +24,9 @@
 
 ## 2 · Les étapes suivies
 
-| # | Étape | Ce qui en est sorti |
-|---|---|---|
-| 1 | Questions de cadrage | [résultat] |
+| # | Étape | Pourquoi on la fait | Ce qui en est sorti |
+|---|---|---|---|
+| 1 | Questions de cadrage | [raison] | [résultat] |
 
 ---
 
@@ -77,7 +77,19 @@ flowchart LR
 
 ---
 
-## 6 · Les choix
+## 6 · Suivi de l'impact
+
+*Pour chaque action proposée : pourquoi on la fait, et comment on saura si elle a marché.*
+
+| Action | Pourquoi | Indicateur d'impact | Valeur de départ | Où et à quel rythme on le suit | Ce qui montrerait que ça ne marche pas |
+|---|---|---|---|---|---|
+| [action] | [problème réglé] | [indicateur] | [valeur, ou « à relever : comment »] | [dashboard, alerte, revue hebdo…] | [signal d'échec] |
+
+> 🟠 **À instrumenter dès le premier jour.** [Ce qu'il faut commencer à enregistrer pour pouvoir mesurer l'impact plus tard.]
+
+---
+
+## 7 · Les choix
 
 | # | Décision | Qui a décidé | Pourquoi | Alternative écartée | Comment je la justifie en une phrase |
 |---|---|---|---|---|---|
@@ -85,11 +97,11 @@ flowchart LR
 
 ---
 
-## 7 · Ce qu'on n'a pas fait
+## 8 · Ce qu'on n'a pas fait
 
 ### Testé et écarté
 
-> 🟠 **7.1 · [Piste testée].** [Ce qu'on a regardé, le chiffre.] → [pourquoi on l'écarte]
+> 🟠 **8.1 · [Piste testée].** [Ce qu'on a regardé, le chiffre.] → [pourquoi on l'écarte]
 
 ### Pas fait, faute de temps ou hors périmètre
 
@@ -99,7 +111,7 @@ flowchart LR
 
 ---
 
-## 8 · Hypothèses et limites
+## 9 · Hypothèses et limites
 
 | Hypothèse | Si elle est fausse… | Comment la vérifier |
 |---|---|---|
@@ -110,8 +122,8 @@ flowchart LR
 
 ---
 
-## 9 · Ce qui reste à faire
+## 10 · Ce qui reste à faire
 
-| Priorité | Action | Pour quoi |
-|---|---|---|
-| 1 | [action] | [objectif] |
+| Priorité | Action | Pour quoi | Comment on mesurera l'impact |
+|---|---|---|---|
+| 1 | [action] | [objectif] | [indicateur et valeur de départ] |
